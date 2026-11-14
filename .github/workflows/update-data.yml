@@ -1,0 +1,31 @@
+name: Update Roblox data
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run update:data
+        env:
+          DEEPL_AUTH_KEY: ${{ secrets.DEEPL_AUTH_KEY }}
+          GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
+      - name: Commit updated data
+        run: |
+          git config user.name roblox-data-bot
+          git config user.email actions@users.noreply.github.com
+          git add Classes.txt data/classes.json
+          git diff --cached --quiet || git commit -m update-roblox-data
+          git push

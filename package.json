@@ -1,0 +1,26 @@
+{
+  "name": "roblox-code-learn",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "update:data": "tsx scripts/update-data.ts",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@iamtraction/google-translate": "^3.0.0",
+    "google-translate-api-x": "^10.7.3",
+    "next": "14.2.15",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.1",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2"
+  }
+}
